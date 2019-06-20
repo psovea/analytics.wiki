@@ -44,9 +44,11 @@ The heatmap endpoint returns a list with [lat, lng, weight] for every different 
 
 #### Usage for heatmap
 To get delay of busses of last week:
+
 http://18.224.29.151:5000/get-heatmap-info?transport_type=BUS&period=w
 
 To get delay of district Noord of all GVB vehicles:
+
 http://18.224.29.151:5000/get-heatmap-info?district=Noord&operator=GVB
 
 #### Example output
