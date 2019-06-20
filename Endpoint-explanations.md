@@ -33,10 +33,15 @@ The labels which can be filtered on is:
 Currently not supported
 ## Usage for top 10
 To get the top 10 delays the following endpoint can be used:
+
 http://18.224.29.151:5000/get_delays?top=10
 ## Usage for donutchart (and other charts)
-http://18.224.29.151:5000/get_delays?period=1d&return_filter[]="PUT HERE YOUR RETURN FILTER"
+
+http://18.224.29.151:5000/get_delays?period=1d&return_filter[]= PUT YOUR RETURN FILTER HERE
 ## Examples
 This is an example which returns the top 10 delays from all metro's from 1 hour ago until now, filtered on districts:
 
 http://18.224.29.151:5000/get_delays?period=1h&transport_type[]=METRO&return_filter[]=district&top=10
+
+## Output
+JSON...........!!!!!!!!!!!!!!!
