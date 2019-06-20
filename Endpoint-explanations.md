@@ -1,1 +1,42 @@
-# jeroenski
+# Jeroenetheus
+We have only one endpoint, which is able to handle all the functionality. 
+
+The endpoint is: http://18.224.29.151:5000/get_delays
+The different filters that can be used are:
+
+|Name| Usage | Info |
+|----------|----------|----------|
+| period | ?period=86400s| In this example all the delays from 86400 seconds ago until now is returned |
+| district[] | ?district[]=Centrum | Filter the delay on district |
+| transport_type[] | ?transport_type[]=METRO | Filter the delay on transport type |
+| operator[] | ?operator[]=GVB | Filter the delay per operator|
+| stop_begin[] | ?stop_begin[]="30001234"| Specify the begin node |
+| stop_end[] | ?stop_end[]="30001235"| Specify the stop node |
+| return_filter[] | ?return_filter[]=<label name> | Specify the return groups (see below) |
+| top | ?top=10 | Get the top k entries (here 10) |
+| start_time | ?start_time=1000 | Used when asking for specific periods, the start of the day segment in seconds after midnight |
+| end_time | ?end_time=8000 | Used when asking for specific periods, the end of the day segment in seconds after midnight |
+| past_days | ?past_days=7 | Used when asking for specific periods, amount of days in the past to consider |
+| valid_days | ?valid_days=0&valid_days=1 | Used when asking for specific periods, the weekdays to considerm, with 0 monday and 1 tuesday |
+
+## Return filter
+Delays returned can be grouped and summed together using return filters. You can add return_filter[]=<label_name> multiple times to group by labels, e.g return_filter[]=district&return_filter[]=transport_type to group by district and transport_type.
+The labels which can be filtered on is:
+* district
+* line_number
+* operator
+* stop_begin
+* stop_end
+* transport_type
+
+## Usage for heatmap
+Currently not supported
+## Usage for top 10
+To get the top 10 delays the following endpoint can be used:
+http://18.224.29.151:5000/get_delays?top=10
+## Usage for donutchart (and other charts)
+http://18.224.29.151:5000/get_delays?period=1d&return_filter[]="PUT HERE YOUR RETURN FILTER"
+## Examples
+This is an example which returns the top 10 delays from all metro's from 1 hour ago until now, filtered on districts:
+
+http://18.224.29.151:5000/get_delays?period=1h&transport_type[]=METRO&return_filter[]=district&top=10
