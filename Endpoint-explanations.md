@@ -59,9 +59,9 @@ http://18.224.29.151:5000/get-heatmap-info?district=Westpoort&period=h:
 ```
 
 ## Usage for top 10
-To get the top 10 delays the following endpoint can be used:
+To get the top 10 delays, filtered on line numbers, the following endpoint can be used:
 
-http://18.224.29.151:5000/get_delays?top=10
+http://18.224.29.151:5000/get_delays?period=1h&return_filter[]=line_number&top=10
 ## Usage for donutchart (and other charts)
 
 http://18.224.29.151:5000/get_delays?period=1d&return_filter[]= PUT YOUR RETURN FILTER HERE
