@@ -30,7 +30,7 @@ The labels which can be filtered on is:
 * transport_type
 
 ## Usage for heatmap
-Currently not supported
+For the heatmap
 ## Usage for top 10
 To get the top 10 delays the following endpoint can be used:
 
