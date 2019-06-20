@@ -71,6 +71,8 @@ This is an example which returns the top 10 delays from all metro's from 1 hour 
 http://18.224.29.151:5000/get_delays?period=1h&transport_type[]=METRO&return_filter[]=district&top=10
 
 ## Output
+http://18.224.29.151:5000/get_delays?period=1h&transport_type[]=METRO&return_filter[]=district&top=10
+
 ```json
 [
     {"metric":{"district":"Westpoort"},"value":[1561027163.475,"176.72727272727272"]},
