@@ -30,7 +30,10 @@ The labels which can be filtered on is:
 * transport_type
 
 ## Usage for heatmap
-For the heatmap a different endpoint is used: http://18.224.29.151:5000/get-heatmap-info. This is because the heatmap needs coordinates and so the static database is contacted.
+For the heatmap a different endpoint is used: http://18.224.29.151:5000/get-heatmap-info. This is because the heatmap needs coordinates and so the static database is contacted. It can also be filtered on different labels. 
+|Name| Usage | Info |
+|----------|----------|----------|
+| transport_type | ?transport_type=BUS | Filter delay on transport type (BUS, METRO, TRAM) |
 ## Usage for top 10
 To get the top 10 delays the following endpoint can be used:
 
