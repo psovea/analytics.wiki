@@ -86,4 +86,5 @@ http://18.224.29.151:5000/get_delays?period=1h&transport_type[]=METRO&return_fil
 ]
 ```
 "value":[1561027163.475,"176.72727272727272"]}:
+
 In this case the values of the values are: time and cumulative delay
