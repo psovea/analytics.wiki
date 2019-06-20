@@ -30,11 +30,11 @@ The labels which can be filtered on is:
 * transport_type
 
 ## Usage for heatmap
-For the heatmap
+For the heatmap a different endpoint is used: http://18.224.29.151:5000/get-heatmap-info. This is because the heatmap needs coordinates and so the static database is contacted.
 ## Usage for top 10
 To get the top 10 delays the following endpoint can be used:
 
-http://18.224.29.151:5000/get_delays?period=1h&return_filter[]=METRO&top=10
+http://18.224.29.151:5000/get_delays?top=10
 ## Usage for donutchart (and other charts)
 
 http://18.224.29.151:5000/get_delays?period=1d&return_filter[]= PUT YOUR RETURN FILTER HERE
