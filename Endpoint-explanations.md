@@ -35,6 +35,26 @@ For the heatmap a different endpoint is used: http://18.224.29.151:5000/get-heat
 |Name| Usage | Info |
 |----------|----------|----------|
 | transport_type | ?transport_type=BUS | Filter delay on transport type (BUS, METRO, TRAM) |
+| operator | ?operator=GVB | Filter delay on operator (GVB) |
+| district | ?district=Westpoort | Filter delay on district |
+| period | ?period=d | Filter delay on past period (h (hour), d (day), w (week) |
+
+####Return type
+The heatmap endpoint returns a list with [lat, lng, weight] for every different point.
+
+####Usage for heatmap
+To get delay of busses of last week:
+http://18.224.29.151:5000/get-heatmap-info?transport_type=BUS&period=w
+
+To get delay of district Noord of all GVB vehicles:
+http://18.224.29.151:5000/get-heatmap-info?district=Noord&operator=GVB
+
+####Example output
+http://18.224.29.151:5000/get-heatmap-info?district=Westpoort&period=h:
+
+```json
+[[52.360924,4.928915,0],[52.361576,4.9393463,0],[52.371193,4.870528,0],[52.360886,4.9325414,0],[52.37842,4.875217,0],[52.361176,4.933566,0],[52.36106,4.933685,0],[52.36013,4.9257374,0],[47.974766,3.3135424,0],[52.359062,4.91675,0],[52.357018,4.9180927,0],[52.34882,5.013914,0],[47.974766,3.3135424,0],[47.974766,3.3135424,0],[52.35833,4.913396,0]
+```
 
 ## Usage for top 10
 To get the top 10 delays the following endpoint can be used:
