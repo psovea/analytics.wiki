@@ -6,9 +6,9 @@ The different filters that can be used are:
 
 |Name| Usage | Info |
 |----------|----------|----------|
-| period | ?period=86400s| In this example all the delays from 86400 seconds ago until now is returned |
+| period | ?period=86400s| Filter delay on past period (h (hour), d (day), w (week) |
 | district[] | ?district[]=Centrum | Filter the delay on district |
-| transport_type[] | ?transport_type[]=METRO | Filter the delay on transport type |
+| transport_type[] | ?transport_type[]=METRO | Filter delay on transport type (BUS, METRO, TRAM) |
 | operator[] | ?operator[]=GVB | Filter the delay per operator|
 | stop_begin[] | ?stop_begin[]="30001234"| Specify the begin node |
 | stop_end[] | ?stop_end[]="30001235"| Specify the stop node |
@@ -85,3 +85,5 @@ http://18.224.29.151:5000/get_delays?period=1h&transport_type[]=METRO&return_fil
     {"metric":{"district":"West"},"value":[1561027163.475,"0"]}
 ]
 ```
+"value":[1561027163.475,"176.72727272727272"]}:
+In this case the values of the values are: time and cumulative delay
