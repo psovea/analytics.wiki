@@ -44,4 +44,15 @@ This is an example which returns the top 10 delays from all metro's from 1 hour 
 http://18.224.29.151:5000/get_delays?period=1h&transport_type[]=METRO&return_filter[]=district&top=10
 
 ## Output
-[{"metric":{"district":"Westpoort"},"value":[1561027163.475,"176.72727272727272"]},{"metric":{"district":"Zuid"},"value":[1561027163.475,"51.272727272727266"]},{"metric":{"district":"Oost"},"value":[1561027163.475,"42.54545454545454"]},{"metric":{"district":"Centrum"},"value":[1561027163.475,"39.272727272727266"]},{"metric":{"district":"Nieuw-West"},"value":[1561027163.475,"17.454545454545453"]},{"metric":{"district":"Zuidoost"},"value":[1561027163.475,"0"]},{"metric":{"district":"None"},"value":[1561027163.475,"0"]},{"metric":{"district":"West"},"value":[1561027163.475,"0"]}]
+```json
+[
+    {"metric":{"district":"Westpoort"},"value":[1561027163.475,"176.72727272727272"]},
+    {"metric":{"district":"Zuid"},"value":[1561027163.475,"51.272727272727266"]},
+    {"metric":{"district":"Oost"},"value":[1561027163.475,"42.54545454545454"]},
+    {"metric":{"district":"Centrum"},"value":[1561027163.475,"39.272727272727266"]},
+    {"metric":{"district":"Nieuw-West"},"value":[1561027163.475,"17.454545454545453"]},
+    {"metric":{"district":"Zuidoost"},"value":[1561027163.475,"0"]},
+    {"metric":{"district":"None"},"value":[1561027163.475,"0"]},
+    {"metric":{"district":"West"},"value":[1561027163.475,"0"]}
+]
+```
