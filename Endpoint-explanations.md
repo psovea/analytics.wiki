@@ -39,17 +39,17 @@ For the heatmap a different endpoint is used: http://18.224.29.151:5000/get-heat
 | district | ?district=Westpoort | Filter delay on district |
 | period | ?period=d | Filter delay on past period (h (hour), d (day), w (week) |
 
-####Return type
+#### Return type
 The heatmap endpoint returns a list with [lat, lng, weight] for every different point.
 
-####Usage for heatmap
+#### Usage for heatmap
 To get delay of busses of last week:
 http://18.224.29.151:5000/get-heatmap-info?transport_type=BUS&period=w
 
 To get delay of district Noord of all GVB vehicles:
 http://18.224.29.151:5000/get-heatmap-info?district=Noord&operator=GVB
 
-####Example output
+#### Example output
 http://18.224.29.151:5000/get-heatmap-info?district=Westpoort&period=h:
 
 ```json
