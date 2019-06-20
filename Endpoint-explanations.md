@@ -12,7 +12,7 @@ The different filters that can be used are:
 | operator[] | ?operator[]=GVB | Filter the delay per operator|
 | stop_begin[] | ?stop_begin[]="30001234"| Specify the begin node |
 | stop_end[] | ?stop_end[]="30001235"| Specify the stop node |
-| return_filter[] | ?return_filter[]=<label name> | Specify the return groups (see below) |
+| return_filter[] | ?return_filter[]=district | Specify the return groups (see below) |
 | top | ?top=10 | Get the top k entries (here 10) |
 | start_time | ?start_time=1000 | Used when asking for specific periods, the start of the day segment in seconds after midnight |
 | end_time | ?end_time=8000 | Used when asking for specific periods, the end of the day segment in seconds after midnight |
