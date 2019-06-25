@@ -20,6 +20,8 @@ The different filters that can be used are:
 | past_days | ?past_days=7 | Used when asking for specific periods, amount of days in the past to consider |
 | valid_days | ?valid_days=0&valid_days=1 | Used when asking for specific periods, the weekdays to considerm, with 0 monday and 1 tuesday |
 | format | ?format=heatmap | Change format of data returned |
+| heatmap_treshold | ?heatmap_treshold=0.1 | exclude the bottom percentage of values, where 100% is the value with the biggest value |
+| avg_per | ?avg_per=vehicle_delay | calculate the average delay per delayed vehicle (example) or other counts (not implemented yet) |
 
 ## Return filter
 Delays returned can be grouped and summed together using return filters. You can add return_filter[]=<label_name> multiple times to group by labels, e.g return_filter[]=district&return_filter[]=transport_type to group by district and transport_type.
