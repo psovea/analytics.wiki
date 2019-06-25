@@ -32,7 +32,7 @@ The labels which can be filtered on is:
 * transport_type
 
 ## Usage for heatmap
-The heatmap now also just uses the get-delays endpoint(http://18.224.29.151:5000/get_delays). With the format keyword set to heatmap, a list with lists with [lat, lng, delay value (normalised)]. So you can just use the get-delays endpoint with all its filters and set the format to heatmap.
+The heatmap now also just uses the get-delays endpoint (http://18.224.29.151:5000/get_delays). With the format keyword set to heatmap, a list with lists with [lat, lng, delay value (normalised)] is returned. So you can just use the get-delays endpoint with all its filters and set the format to heatmap.
 
 ### Example
 http://18.224.29.151:5000/get-delays?return_filter[]=stop_end&period=86400&format=heatmap
