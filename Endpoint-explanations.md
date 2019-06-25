@@ -12,12 +12,14 @@ The different filters that can be used are:
 | operator[] | ?operator[]=GVB | Filter the delay per operator|
 | stop_begin[] | ?stop_begin[]="30001234"| Specify the begin node |
 | stop_end[] | ?stop_end[]="30001235"| Specify the stop node |
+| line_number[] | ?line_number[]="22" | Specify the line number |
 | return_filter[] | ?return_filter[]=district | Specify the return groups (see below) |
 | top | ?top=10 | Get the top k entries (here 10) |
 | start_time | ?start_time=1000 | Used when asking for specific periods, the start of the day segment in seconds after midnight |
 | end_time | ?end_time=8000 | Used when asking for specific periods, the end of the day segment in seconds after midnight |
 | past_days | ?past_days=7 | Used when asking for specific periods, amount of days in the past to consider |
 | valid_days | ?valid_days=0&valid_days=1 | Used when asking for specific periods, the weekdays to considerm, with 0 monday and 1 tuesday |
+| format | ?format=heatmap | Change format of data returned |
 
 ## Return filter
 Delays returned can be grouped and summed together using return filters. You can add return_filter[]=<label_name> multiple times to group by labels, e.g return_filter[]=district&return_filter[]=transport_type to group by district and transport_type.
@@ -30,29 +32,15 @@ The labels which can be filtered on is:
 * transport_type
 
 ## Usage for heatmap
-For the heatmap a different endpoint is used: http://18.224.29.151:5000/get-heatmap-info. This is because the heatmap needs coordinates and so the static database is contacted. It can also be filtered on different labels. 
+The heatmap now also just uses the get-delays endpoint(http://18.224.29.151:5000/get_delays). With the format keyword set to heatmap, a list with lists with [lat, lng, delay value (normalised)]. So you can just use the get-delays endpoint with all its filters and set the format to heatmap.
 
-|Name| Usage | Info |
-|----------|----------|----------|
-| transport_type | ?transport_type=BUS | Filter delay on transport type (BUS, METRO, TRAM) |
-| operator | ?operator=GVB | Filter delay on operator (GVB) |
-| district | ?district=Westpoort | Filter delay on district |
-| period | ?period=d | Filter delay on past period (h (hour), d (day), w (week) |
-
-#### Return type
-The heatmap endpoint returns a list with [lat, lng, weight] for every different point.
-
-#### Usage for heatmap
-To get delay of busses of last week:
-
-http://18.224.29.151:5000/get-heatmap-info?transport_type=BUS&period=w
-
-To get delay of district Noord of all GVB vehicles:
-
-http://18.224.29.151:5000/get-heatmap-info?district=Noord&operator=GVB
+### Example
+http://18.224.29.151:5000/get-delays?return_filter[]=stop_end&period=86400&format=heatmap
 
 #### Example output
-http://18.224.29.151:5000/get-heatmap-info?district=Westpoort&period=h:
+To get cumalative delay of the past day per stop for every district:
+
+http://18.224.29.151:5000/get-delays?return_filter[]=stop_end&period=86400&format=heatmap:
 
 ```json
 [[52.360924,4.928915,0],[52.361576,4.9393463,0],[52.371193,4.870528,0],[52.360886,4.9325414,0],[52.37842,4.875217,0],[52.361176,4.933566,0],[52.36106,4.933685,0],[52.36013,4.9257374,0],[47.974766,3.3135424,0],[52.359062,4.91675,0],[52.357018,4.9180927,0],[52.34882,5.013914,0],[47.974766,3.3135424,0],[47.974766,3.3135424,0],[52.35833,4.913396,0]
