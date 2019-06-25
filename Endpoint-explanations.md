@@ -38,7 +38,7 @@ The heatmap now also just uses the get-delays endpoint (http://18.224.29.151:500
 http://18.224.29.151:5000/get-delays?return_filter[]=stop_end&period=86400&format=heatmap
 
 #### Example output
-To get cumalative delay of the past day per stop for every district:
+To get cumulative delay of the past day per stop for every district:
 
 http://18.224.29.151:5000/get-delays?return_filter[]=stop_end&period=86400&format=heatmap:
 
