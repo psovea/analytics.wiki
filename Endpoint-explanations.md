@@ -21,7 +21,7 @@ The different filters that can be used are:
 | valid_days | ?valid_days=0&valid_days=1 | Used when asking for specific periods, the weekdays to considerm, with 0 monday and 1 tuesday |
 | format | ?format=heatmap | Change format of data returned |
 | heatmap_treshold | ?heatmap_treshold=0.1 | exclude the bottom percentage of values, where 100% is the value with the biggest value |
-| avg_per | ?avg_per=vehicle_delay | calculate the average delay per delayed vehicle (example) or other counts (not implemented yet) |
+| avg_per | ?avg_per=vehicle_delay | calculate the average delay per delayed vehicle (example) or stops (?avg_per=stop) |
 
 ## Return filter
 Delays returned can be grouped and summed together using return filters. You can add return_filter[]=<label_name> multiple times to group by labels, e.g return_filter[]=district&return_filter[]=transport_type to group by district and transport_type.
@@ -37,15 +37,12 @@ The labels which can be filtered on is:
 The heatmap now also just uses the get-delays endpoint (http://18.224.29.151:5000/get_delays). With the format keyword set to heatmap, a list with lists with [lat, lng, delay value (normalised)] is returned. So you can just use the get-delays endpoint with all its filters and set the format to heatmap.
 
 ### Example
-http://18.224.29.151:5000/get-delays?return_filter[]=stop_end&period=86400&format=heatmap
+To get normalised delay per stop of last 2 hours for all districts expect district None:
 
-#### Example output
-To get cumulative delay of the past day per stop for every district:
-
-http://18.224.29.151:5000/get-delays?return_filter[]=stop_end&period=86400&format=heatmap:
+http://18.224.29.151:5000/get_delays?period=3600s&return_filter[]=stop_end&format=heatmap&district[]=Noord&district[]=Oost&district[]=Centrum&district[]=West&district[]=Westpoort&district[]=Nieuw-West&district[]=Zuidoost
 
 ```json
-[[52.360924,4.928915,0],[52.361576,4.9393463,0],[52.371193,4.870528,0],[52.360886,4.9325414,0],[52.37842,4.875217,0],[52.361176,4.933566,0],[52.36106,4.933685,0],[52.36013,4.9257374,0],[47.974766,3.3135424,0],[52.359062,4.91675,0],[52.357018,4.9180927,0],[52.34882,5.013914,0],[47.974766,3.3135424,0],[47.974766,3.3135424,0],[52.35833,4.913396,0]
+[["52.354347","4.95831",0.14285714285714285],["52.34583","4.9319763",0.0989010989010989],["52.29382","4.9744906",0.4065934065934066],["52.29277","4.9774027",0.2967032967032967],["52.41253","4.919239",0.2747252747252747],["52.362907","4.8036046",1.032967032967033],["52.38305","4.9137783",0.5934065934065934],["52.302208","4.964839",0.06593406593406594]
 ```
 
 ## Usage for top 10
