@@ -1,4 +1,4 @@
-# Jeroenetheus
+# How to use Prometheus:
 We have only one endpoint, which is able to handle all the functionality. 
 
 The endpoint is: http://18.224.29.151:5000/get_delays
